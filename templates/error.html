@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Error {{ code }} · PxileTruth Pro{% endblock %}
+
+{% block content %}
+<section class="error-page">
+    <div class="error-card">
+        <div class="error-code">{{ code }}</div>
+        <h1>{{ message }}</h1>
+        <a href="{{ url_for('pages.home') }}" class="btn btn-primary btn-lg">← Back to Home</a>
+    </div>
+</section>
+{% endblock %}

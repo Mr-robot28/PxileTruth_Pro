@@ -1,0 +1,40 @@
+# ── Python ─────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# ── Project runtime ───────────────────────────────────────
+static/uploads/*
+!static/uploads/.gitkeep
+data/history.json
+!data/.gitkeep
+*.log
+.env
+
+# ── IDEs / editors ────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ── Model caches (HuggingFace) ────────────────────────────
+models/
+.cache/
+huggingface/
+
+# ── Test artefacts ────────────────────────────────────────
+.coverage
+htmlcov/
+.pytest_cache/
+.tox/

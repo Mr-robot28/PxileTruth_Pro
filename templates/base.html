@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}PxileTruth Pro{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/pages.css') }}">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🕵️%3C/text%3E%3C/svg%3E">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<!-- ── Top navigation ────────────────────────────────────────── -->
+<nav class="topnav">
+    <div class="nav-inner">
+        <a href="{{ url_for('pages.home') }}" class="brand">
+            <span class="brand-icon">🕵️</span>
+            <span class="brand-text">PxileTruth <span class="brand-pro">Pro</span></span>
+        </a>
+
+        <div class="nav-links">
+            <a href="{{ url_for('pages.home') }}"       class="nav-link {% if request.endpoint == 'pages.home' %}active{% endif %}">Home</a>
+            <a href="{{ url_for('pages.analysis') }}"   class="nav-link {% if request.endpoint == 'pages.analysis' %}active{% endif %}">Analysis</a>
+            <a href="{{ url_for('pages.history') }}"    class="nav-link {% if request.endpoint == 'pages.history' %}active{% endif %}">History</a>
+            <a href="{{ url_for('pages.about') }}"      class="nav-link {% if request.endpoint == 'pages.about' %}active{% endif %}">About</a>
+        </div>
+
+        <div class="nav-status" id="nav-status">
+            <span class="status-dot status-dot--loading"></span>
+            <span class="status-text">Checking engines…</span>
+        </div>
+    </div>
+</nav>
+
+<!-- ── Page content ──────────────────────────────────────────── -->
+<main class="page">
+    {% block content %}{% endblock %}
+</main>
+
+<!-- ── Footer ───────────────────────────────────────────────── -->
+<footer class="footer">
+    <div class="footer-inner">
+        <span>PxileTruth Pro v2 · Final Year Project · Team of 4</span>
+        <span class="footer-sep">·</span>
+        <span>Built with Flask + PyTorch + Classical Forensics</span>
+    </div>
+</footer>
+
+<!-- ── Toast container ──────────────────────────────────────── -->
+<div id="toast-container" class="toast-container"></div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block extra_scripts %}{% endblock %}
+</body>
+</html>

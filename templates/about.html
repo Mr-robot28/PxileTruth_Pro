@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}About · PxileTruth Pro{% endblock %}
+
+{% block content %}
+<section class="about-page">
+    <h1>About this project</h1>
+    <p class="lead">
+        <strong>PxileTruth Pro v2</strong> is a final-year project that wraps a
+        three-engine deepfake-detection ensemble in a clean, browser-based UI.
+        Built by a team of four, with each member owning a distinct module.
+    </p>
+
+    <h2>The team</h2>
+    <div class="team-grid">
+        <div class="team-card">
+            <div class="team-avatar">🧠</div>
+            <h3>Member 1 — AI / ML Engineer</h3>
+            <p>Detection engines, model loading, ensemble math.</p>
+            <code>detection/engines.py</code><br>
+            <code>detection/ensemble.py</code>
+        </div>
+        <div class="team-card">
+            <div class="team-avatar">⚙️</div>
+            <h3>Member 2 — Backend Developer</h3>
+            <p>Flask app, blueprints, API endpoints, error handling.</p>
+            <code>app.py</code><br>
+            <code>routes/</code>
+        </div>
+        <div class="team-card">
+            <div class="team-avatar">🎨</div>
+            <h3>Member 3 — Frontend Developer</h3>
+            <p>HTML templates, CSS theme, JS interactivity, UX polish.</p>
+            <code>templates/</code><br>
+            <code>static/</code>
+        </div>
+        <div class="team-card">
+            <div class="team-avatar">🔗</div>
+            <h3>Member 4 — Integration &amp; QA</h3>
+            <p>JSON storage, file validation, forensic modules, deployment.</p>
+            <code>storage/</code><br>
+            <code>utils/</code><br>
+            <code>detection/forensics.py</code>
+        </div>
+    </div>
+
+    <h2>Tech stack</h2>
+    <ul class="tech-list">
+        <li><strong>Backend:</strong> Flask 3, Python 3.10+</li>
+        <li><strong>AI / ML:</strong> PyTorch, HuggingFace Transformers (SigLIP + ViT-v2)</li>
+        <li><strong>Forensics:</strong> OpenCV, scikit-image, SciPy, Pillow</li>
+        <li><strong>Storage:</strong> JSON file (no DB needed)</li>
+        <li><strong>Frontend:</strong> Vanilla HTML / CSS / JavaScript — no build step</li>
+    </ul>
+
+    <h2>How detection works</h2>
+    <ol class="how-list">
+        <li><strong>Engine 1 — SigLIP</strong> (45 %): HuggingFace <code>prithivMLmods/deepfake-detector-model-v1</code> (94.4 % accuracy).</li>
+        <li><strong>Engine 2 — ViT-v2</strong> (35 %): <code>prithivMLmods/Deep-Fake-Detector-v2-Model</code> (92.1 % accuracy).</li>
+        <li><strong>Engine 3 — Classical forensics</strong> (20 %): ELA, noise analysis, FFT, LBP texture, metadata.</li>
+        <li><strong>Ensemble:</strong> Weighted sum, redistributed if any engine is unavailable.</li>
+        <li><strong>Verdict band:</strong> &lt; 20 % Real · &lt; 38 % Likely Real · &lt; 55 % Uncertain · &lt; 72 % Likely Fake · ≥ 72 % Deepfake.</li>
+    </ol>
+</section>
+{% endblock %}

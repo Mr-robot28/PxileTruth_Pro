@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block title %}Home · PxileTruth Pro{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-bg-glow"></div>
+
+    <div class="hero-content">
+        <div class="hero-eyebrow">AI-Powered Image Authenticity Analysis</div>
+        <h1 class="hero-title">
+            Detect <span class="grad-text">deepfakes</span> &amp; AI-generated<br>
+            images in <span class="grad-text">seconds</span>.
+        </h1>
+        <p class="hero-sub">
+            A three-engine ensemble — <strong>SigLIP</strong>, <strong>ViT-v2</strong> and
+            <strong>classical forensics</strong> — working together to tell real from fake
+            with high accuracy. Built as a final-year project.
+        </p>
+
+        <div class="hero-cta">
+            <a href="{{ url_for('pages.analysis') }}" class="btn btn-primary btn-lg">
+                🔍 Start Analysis
+            </a>
+            <a href="{{ url_for('pages.history') }}" class="btn btn-ghost btn-lg">
+                📋 View History
+            </a>
+        </div>
+
+        <!-- Engine badges -->
+        <div class="engine-badges">
+            <div class="badge badge-green"  id="badge-siglip">SigLIP · 94.4% acc</div>
+            <div class="badge badge-green"  id="badge-vit">ViT-v2 · 92.1% acc</div>
+            <div class="badge badge-blue">Forensics · ELA + FFT + Texture</div>
+        </div>
+    </div>
+
+    <!-- Hero visual card -->
+    <div class="hero-visual">
+        <div class="visual-card">
+            <div class="visual-header">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+                <span class="visual-title">deepfake_report.txt</span>
+            </div>
+            <div class="visual-body">
+                <div class="visual-line"><span class="v-key">VERDICT</span> <span class="v-val v-val-fake">🔴 Deepfake / AI-Generated</span></div>
+                <div class="visual-line"><span class="v-key">CONFIDENCE</span> <span class="v-val">High</span></div>
+                <div class="visual-line"><span class="v-key">FAKE SCORE</span> <span class="v-val">87.4%</span></div>
+                <div class="visual-bar">
+                    <div class="visual-bar-fill" style="width:87%"></div>
+                </div>
+                <div class="visual-line"><span class="v-key">SigLIP</span> <span class="v-val">91.2% fake</span></div>
+                <div class="visual-line"><span class="v-key">ViT-v2</span> <span class="v-val">88.6% fake</span></div>
+                <div class="visual-line"><span class="v-key">Forensics</span> <span class="v-val">73.5% suspicious</span></div>
+                <div class="visual-line"><span class="v-key">TIME</span> <span class="v-val">2.4s</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── How it works ─────────────────────────────────────────── -->
+<section class="how">
+    <h2 class="section-title">How it works</h2>
+    <div class="how-grid">
+        <div class="how-card">
+            <div class="how-num">01</div>
+            <h3>Upload your image</h3>
+            <p>Drop a JPG, PNG, BMP or WEBP. Files are validated, MIME-checked and size-capped before analysis.</p>
+        </div>
+        <div class="how-card">
+            <div class="how-num">02</div>
+            <h3>Three engines vote</h3>
+            <p>SigLIP (45 %), ViT-v2 (35 %) and classical forensics — ELA, noise, FFT, texture, metadata (20 %) — produce independent fake-scores.</p>
+        </div>
+        <div class="how-card">
+            <div class="how-num">03</div>
+            <h3>Weighted verdict</h3>
+            <p>The ensemble fuses the three scores into a single fake-percentage and maps it to a verdict band you can trust.</p>
+        </div>
+        <div class="how-card">
+            <div class="how-num">04</div>
+            <h3>Detailed report</h3>
+            <p>Every analysis lands in the History log and the Report page breaks down each engine's contribution.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ── Stats strip ──────────────────────────────────────────── -->
+<section class="stats-strip">
+    <div class="stat">
+        <div class="stat-num" data-target="{{ stats.total }}">0</div>
+        <div class="stat-label">Total analyses</div>
+    </div>
+    <div class="stat">
+        <div class="stat-num" data-target="{{ stats.real }}">0</div>
+        <div class="stat-label">Likely real</div>
+    </div>
+    <div class="stat">
+        <div class="stat-num" data-target="{{ stats.uncertain }}">0</div>
+        <div class="stat-label">Uncertain</div>
+    </div>
+    <div class="stat">
+        <div class="stat-num" data-target="{{ stats.fake }}">0</div>
+        <div class="stat-label">Likely fake</div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    // Animate stat counters on load
+    document.querySelectorAll('.stat-num').forEach(el => {
+        const target = parseInt(el.dataset.target || '0', 10);
+        let current = 0;
+        const step  = Math.max(1, Math.ceil(target / 30));
+        const tick  = () => {
+            current = Math.min(target, current + step);
+            el.textContent = current;
+            if (current < target) requestAnimationFrame(tick);
+        };
+        tick();
+    });
+</script>
+{% endblock %}

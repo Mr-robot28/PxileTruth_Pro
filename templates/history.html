@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}History · PxileTruth Pro{% endblock %}
+
+{% block content %}
+<section class="history-page">
+    <div class="history-header">
+        <div>
+            <h1>📋 Analysis History</h1>
+            <p>Every analysis is saved to <code>data/history.json</code>. Newest first.</p>
+        </div>
+        <div class="history-actions">
+            <input type="search" id="history-search" class="history-search" placeholder="🔍  Search by filename…">
+            <button id="history-clear" class="btn btn-danger">🗑 Clear All</button>
+        </div>
+    </div>
+
+    {% if entries %}
+    <div class="history-table-wrap">
+        <table class="history-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Timestamp</th>
+                    <th>Filename</th>
+                    <th>Type</th>
+                    <th>Size</th>
+                    <th>Verdict</th>
+                    <th>Confidence</th>
+                    <th>Fake %</th>
+                    <th>Time</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="history-tbody">
+                {% for e in entries %}
+                <tr class="row-{{ 'fake' if e.fake_pct >= 55 else ('uncertain' if e.fake_pct >= 38 else 'real') }}">
+                    <td class="muted">{{ loop.index }}</td>
+                    <td class="mono">{{ e.timestamp }}</td>
+                    <td class="ellipsis" title="{{ e.filename }}">{{ e.filename }}</td>
+                    <td><span class="chip">{{ e.file_type|upper }}</span></td>
+                    <td class="mono">{{ e.file_size_kb }} KB</td>
+                    <td><span class="verdict-pill verdict-{{ 'fake' if e.fake_pct >= 55 else ('uncertain' if e.fake_pct >= 38 else 'real') }}">{{ e.verdict }}</span></td>
+                    <td>{{ e.confidence }}</td>
+                    <td class="mono"><strong>{{ '%.1f' % e.fake_pct }}%</strong></td>
+                    <td class="mono">{{ '%.2f' % e.processing_time_sec }}s</td>
+                    <td><a href="{{ url_for('pages.report', analysis_id=e.id) }}" class="btn btn-ghost btn-sm">📄 Report</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <div class="empty-state-icon">📭</div>
+        <h3>No analyses yet</h3>
+        <p>Head over to the <a href="{{ url_for('pages.analysis') }}">Analysis page</a> and upload your first image.</p>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/history.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,28 @@
+# ──────────────────────────────────────────────────────────────────
+# Deepfake Detector Pro v2 — Web Edition
+# Final Year Project | Team of 4
+# ──────────────────────────────────────────────────────────────────
+
+# ── Core web framework ───────────────────────────────────────────
+Flask==3.0.3
+Werkzeug==3.0.4
+Jinja2==3.1.4
+
+# ── Deep learning (the brains of the detector) ───────────────────
+# These models power Engine 1 (SigLIP) and Engine 2 (ViT-v2)
+torch>=2.0.0
+torchvision>=0.15.0
+transformers>=4.40.0
+accelerate>=0.27.0
+
+# ── Image processing ─────────────────────────────────────────────
+Pillow>=10.0.0
+opencv-python-headless>=4.8.0   # headless: no GUI deps, server-friendly
+numpy>=1.24.0
+
+# ── Classical forensics dependencies ─────────────────────────────
+scipy>=1.10.0
+scikit-image>=0.21.0
+
+# ── Utilities ────────────────────────────────────────────────────
+python-dateutil>=2.8.2

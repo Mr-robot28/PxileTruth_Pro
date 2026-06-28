@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% block title %}Report · {{ entry.filename }}{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/report.js') }}"></script>
+{% endblock %}
+
+{% block content %}
+<section class="report-page">
+    <div class="report-header">
+        <a href="{{ url_for('pages.history') }}" class="back-link">← Back to history</a>
+        <div class="report-header-row">
+            <div>
+                <h1>📄 Detection Report</h1>
+                <p class="report-sub">
+                    <strong>{{ entry.filename }}</strong> · analysed
+                    <span class="mono">{{ entry.timestamp }}</span> · in
+                    <span class="mono">{{ '%.2f' % entry.processing_time_sec }}s</span>
+                </p>
+            </div>
+            <div class="report-actions">
+                <a href="{{ url_for('pages.analysis') }}" class="btn btn-primary">🔍 New Analysis</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── Verdict banner ───────────────────────────────────── -->
+    {% set verdict_class = 'fake' if entry.fake_pct >= 55 else ('uncertain' if entry.fake_pct >= 38 else 'real') %}
+    <div class="report-verdict verdict-{{ verdict_class }}">
+        <div class="report-verdict-icon">
+            {% if verdict_class == 'fake' %}🔴
+            {% elif verdict_class == 'uncertain' %}🟡
+            {% else %}✅
+            {% endif %}
+        </div>
+        <div class="report-verdict-body">
+            <div class="report-verdict-label">{{ entry.verdict }}</div>
+            <div class="report-verdict-sub">Confidence · <strong>{{ entry.confidence }}</strong></div>
+        </div>
+        <div class="report-verdict-pct">
+            <div class="report-verdict-pct-num">{{ '%.1f' % entry.fake_pct }}%</div>
+            <div class="report-verdict-pct-label">fake score</div>
+        </div>
+    </div>
+
+    <!-- ── Two-column body ──────────────────────────────────── -->
+    <div class="report-grid">
+
+        <!-- Image + category breakdown -->
+        <div class="panel">
+            <div class="panel-title"><span>Image &amp; Categories</span></div>
+            <img src="{{ entry.image_url }}" alt="Analysed image" class="report-image">
+
+            <h4 class="mini-title">Category breakdown</h4>
+            {% set cs = entry.category_scores %}
+            {% for label, key, color in [
+                ('Real Photo', 'real', '#4caf7f'),
+                ('Deepfake', 'deepfake', '#d45d5d'),
+                ('AI-Generated', 'aigen', '#e6b450'),
+                ('Edited', 'edited', '#5b8cbe')
+            ] %}
+            <div class="cat-row">
+                <div class="cat-row-label">{{ label }}</div>
+                <div class="cat-row-bar">
+                    <div class="cat-row-fill" style="width:{{ cs[key] }}%; background:{{ color }}"></div>
+                </div>
+                <div class="cat-row-pct">{{ cs[key]|round(0, 'floor')|int }}%</div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Engine scores + findings -->
+        <div class="panel">
+            <div class="panel-title"><span>Engine Scores</span></div>
+
+            <div class="engine-row">
+                <div class="engine-name">SigLIP <span class="engine-acc">94.4% acc</span></div>
+                <div class="engine-bar">
+                    <div class="engine-bar-fill" style="width:{{ (entry.siglip_fake or 0) * 100 }}%"></div>
+                </div>
+                <div class="engine-pct">
+                    {% if entry.siglip_fake is not none %}{{ '%.1f' % (entry.siglip_fake * 100) }}%
+                    {% else %}<span class="muted">unavailable</span>{% endif %}
+                </div>
+            </div>
+
+            <div class="engine-row">
+                <div class="engine-name">ViT-v2 <span class="engine-acc">92.1% acc</span></div>
+                <div class="engine-bar">
+                    <div class="engine-bar-fill" style="width:{{ (entry.vit_fake or 0) * 100 }}%"></div>
+                </div>
+                <div class="engine-pct">
+                    {% if entry.vit_fake is not none %}{{ '%.1f' % (entry.vit_fake * 100) }}%
+                    {% else %}<span class="muted">unavailable</span>{% endif %}
+                </div>
+            </div>
+
+            <div class="engine-row">
+                <div class="engine-name">Classical Forensics</div>
+                <div class="engine-bar">
+                    <div class="engine-bar-fill" style="width:{{ entry.classical_score }}%"></div>
+                </div>
+                <div class="engine-pct">{{ '%.1f' % entry.classical_score }}%</div>
+            </div>
+
+            <h4 class="mini-title">Per-module suspicion</h4>
+            {% set module_labels = {
+                'ela':       'Error Level Analysis',
+                'noise':     'Noise Analysis',
+                'metadata':  'Metadata',
+                'frequency': 'Frequency (FFT)',
+                'texture':   'Texture (LBP)'
+            } %}
+            {% for key, mod in entry.classical.items() %}
+            <div class="module-row">
+                <div class="module-name">{{ module_labels[key] }}</div>
+                <div class="module-bar">
+                    <div class="module-bar-fill" style="width:{{ (mod.suspicion * 100)|round(0, 'floor')|int }}%"></div>
+                </div>
+                <div class="module-pct">{{ (mod.suspicion * 100)|round(0, 'floor')|int }}%</div>
+            </div>
+            {% endfor %}
+
+            <h4 class="mini-title">Findings</h4>
+            {% if entry.findings %}
+                <ul class="findings">
+                    {% for f in entry.findings %}<li>{{ f }}</li>{% endfor %}
+                </ul>
+            {% else %}
+                <p class="muted">No specific findings recorded.</p>
+            {% endif %}
+
+            <p class="disclaimer">
+                ⚠️ AI-assisted analysis. Not suitable as sole evidence in legal / critical decisions.
+                Consult a digital forensics expert for high-stakes assessments.
+            </p>
+        </div>
+
+    </div>
+</section>
+{% endblock %}
